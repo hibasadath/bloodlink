@@ -1,0 +1,430 @@
+{
+  "users": [
+    {
+      "_id": "d159847cdaf9b70f76be68a7",
+      "full_name": "System Administrator",
+      "email": "admin@bloodlink.org",
+      "phone_number": "1234567890",
+      "password": "$2b$12$a4F5j3rifivbiQfxYl1qfubKRw9SLZ2xvcClhI.WYnp2g7Nkk/1Lq",
+      "role": "admin",
+      "account_status": "active",
+      "created_at": "2026-07-04T11:45:30.974982",
+      "updated_at": "2026-07-04T11:45:30.974982"
+    },
+    {
+      "_id": "6fa9ad3a291832102b070051",
+      "full_name": "City General Hospital",
+      "email": "info@cityhospital.org",
+      "phone_number": "9876543210",
+      "password": "$2b$12$1ArQVZkJcLRVPXnogeAF9.yIb.P3Stacv3HO5RkL9uiKmr9RVYxAq",
+      "role": "hospital",
+      "account_status": "active",
+      "created_at": "2026-07-04T11:45:31.190570",
+      "updated_at": "2026-07-04T11:45:31.190570"
+    },
+    {
+      "_id": "533c7b896d51fbcc19d77444",
+      "full_name": "John Doe",
+      "email": "john.doe@gmail.com",
+      "phone_number": "9998887776",
+      "password": "$2b$12$GvFZ4jXL7c0S6toBuPPsP.myUIXIY8NJPQX.ghcO0o9ZN/481WaZG",
+      "role": "donor",
+      "account_status": "active",
+      "created_at": "2026-07-04T11:45:31.406883",
+      "updated_at": "2026-07-04T11:45:31.406883"
+    },
+    {
+      "_id": "dad32fefe5d01c22ead31d0c",
+      "full_name": "Central Blood Bank",
+      "email": "contact@centralbloodbank.org",
+      "phone_number": "5556667777",
+      "password": "$2b$12$QYm2hIOKwiWFhoBTZ5x.sel/7DL/kfprTR6dAnI.Ce21OerfVPxgK",
+      "role": "blood_bank",
+      "account_status": "active",
+      "created_at": "2026-07-04T11:45:31.624376",
+      "updated_at": "2026-07-04T11:45:31.624376"
+    },
+    {
+      "_id": "f5303603940e99a8f7b797b9",
+      "full_name": "Test Donor Hero",
+      "email": "testdonor_1783165583@example.com",
+      "phone_number": "9000165583",
+      "password": "$2b$12$Ai6Dw6HyVqgmXDzQYZgmoOxiLlGU4PW6dZG6hMOX4OzAdlKt6SjHi",
+      "role": "donor",
+      "account_status": "active",
+      "created_at": "2026-07-04T11:46:24.171160",
+      "updated_at": "2026-07-04T11:46:24.171160"
+    },
+    {
+      "_id": "9b53a7123d56e9da64e63d03",
+      "full_name": "Test Donor Hero",
+      "email": "testdonor_1783165611@example.com",
+      "phone_number": "9000165611",
+      "password": "$2b$12$nR4UIUs22bdLpzKxhtkQ..KNoyxFeN7nO0UCrZqXXjxv33NOac0rC",
+      "role": "donor",
+      "account_status": "active",
+      "created_at": "2026-07-04T11:46:52.044257",
+      "updated_at": "2026-07-04T11:46:52.044257"
+    },
+    {
+      "_id": "9a8ce1c0149c437b6b5f186b",
+      "full_name": "Test Donor Hero",
+      "email": "testdonor_1783165631@example.com",
+      "phone_number": "9000165631",
+      "password": "$2b$12$e6yOlDcm4d4A8p3SHwS8.usv7ia/8sh0cbayDnuT61piBZbL2NNY6",
+      "role": "donor",
+      "account_status": "active",
+      "created_at": "2026-07-04T11:47:11.705885",
+      "updated_at": "2026-07-04T11:47:11.705885"
+    },
+    {
+      "_id": "6097afe4ab7cf144f18b0dcf",
+      "full_name": "Test Donor Hero",
+      "email": "testdonor_1783165653@example.com",
+      "phone_number": "9000165653",
+      "password": "$2b$12$D/Jyo0P7FcQa7aP2IrDWQecNzPddF2dRoNYVGZxR4CSry1nR/KXZu",
+      "role": "donor",
+      "account_status": "active",
+      "created_at": "2026-07-04T11:47:34.024748",
+      "updated_at": "2026-07-04T11:47:34.024748"
+    },
+    {
+      "_id": "923c7a21eeac4ffb53ec8c5d",
+      "full_name": "Test Donor Hero",
+      "email": "testdonor_1783175417@example.com",
+      "phone_number": "9000175417",
+      "password": "$2b$12$6CkZfI5ND4dtYayPzgDPm.URi7RAGU6oY6yzsCSiYGiuaIlLaHGWS",
+      "role": "donor",
+      "account_status": "active",
+      "created_at": "2026-07-04T14:30:17.761229",
+      "updated_at": "2026-07-04T14:30:17.761229"
+    },
+    {
+      "_id": "319b11410b2e65f7b8a3f22a",
+      "full_name": "Test Donor Hero",
+      "email": "testdonor_1783175570@example.com",
+      "phone_number": "9000175570",
+      "password": "$2b$12$aGjkiB6XhtyDXLZvFROYoegw57M5GyBl2bmP7v7/qPOYk9NGLLpsW",
+      "role": "donor",
+      "account_status": "active",
+      "created_at": "2026-07-04T14:32:50.287563",
+      "updated_at": "2026-07-04T14:32:50.287563"
+    },
+    {
+      "_id": "ca8c220f9165d1bdcadc3370",
+      "full_name": "Test Donor Hero",
+      "email": "testdonor_1783182588@example.com",
+      "phone_number": "9000182588",
+      "password": "$2b$12$xquEIoP9Z2xGrcYENhicsOI8.c3h.2d/xL2SI0GW/gREWsLXnqNYG",
+      "role": "donor",
+      "account_status": "active",
+      "created_at": "2026-07-04T16:29:49.053074",
+      "updated_at": "2026-07-04T16:29:49.053074"
+    }
+  ],
+  "donors": [
+    {
+      "_id": "b3bd9816f885c88dd0ba4c48",
+      "user_id": "533c7b896d51fbcc19d77444",
+      "blood_group": "O+",
+      "dob": "1990-05-15",
+      "gender": "male",
+      "weight": 75,
+      "address": "456 Green Street",
+      "city": "Metropolis",
+      "state": "StateX",
+      "pincode": "123456",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "last_donation_date": "2026-04-04T11:45:31.406883",
+      "next_eligible_donation_date": "2026-07-04T11:45:31.406883",
+      "medical_conditions": "None",
+      "availability_status": "available",
+      "total_donations": 3
+    },
+    {
+      "_id": "444f1d3bb133fe64f4469375",
+      "user_id": "f5303603940e99a8f7b797b9",
+      "blood_group": "O+",
+      "dob": "2000-01-01",
+      "gender": "male",
+      "weight": 60.0,
+      "address": "456 Main St",
+      "city": "Metropolis",
+      "state": "Not Specified",
+      "pincode": "123456",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "last_donation_date": null,
+      "next_eligible_donation_date": "2026-07-04T11:46:24.172625",
+      "medical_conditions": "None",
+      "availability_status": "available",
+      "total_donations": 0
+    },
+    {
+      "_id": "c3998e0a15de15c82ca0f89b",
+      "user_id": "9b53a7123d56e9da64e63d03",
+      "blood_group": "A+",
+      "dob": "1995-05-15",
+      "gender": "male",
+      "weight": 72.5,
+      "address": "456 Main St",
+      "city": "Metropolis",
+      "state": "Metropolis State",
+      "pincode": "123456",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "last_donation_date": null,
+      "next_eligible_donation_date": "2026-07-04T11:46:52.345202",
+      "medical_conditions": "None",
+      "availability_status": "available",
+      "total_donations": 0
+    },
+    {
+      "_id": "92144a5de769d71a20a1daf1",
+      "user_id": "9a8ce1c0149c437b6b5f186b",
+      "blood_group": "A+",
+      "dob": "1995-05-15",
+      "gender": "male",
+      "weight": 72.5,
+      "address": "456 Main St",
+      "city": "Metropolis",
+      "state": "Metropolis State",
+      "pincode": "123456",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "last_donation_date": null,
+      "next_eligible_donation_date": "2026-07-04T11:47:11.978887",
+      "medical_conditions": "None",
+      "availability_status": "available",
+      "total_donations": 0
+    },
+    {
+      "_id": "c4b154d3eea15b841447b771",
+      "user_id": "6097afe4ab7cf144f18b0dcf",
+      "blood_group": "A+",
+      "dob": "1995-05-15",
+      "gender": "male",
+      "weight": 72.5,
+      "address": "456 Main St",
+      "city": "Metropolis",
+      "state": "Metropolis State",
+      "pincode": "123456",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "last_donation_date": null,
+      "next_eligible_donation_date": "2026-07-04T11:47:34.323808",
+      "medical_conditions": "None",
+      "availability_status": "available",
+      "total_donations": 0
+    },
+    {
+      "_id": "2ded63b5bde2d77755810df3",
+      "user_id": "923c7a21eeac4ffb53ec8c5d",
+      "blood_group": "A+",
+      "dob": "1995-05-15",
+      "gender": "male",
+      "weight": 72.5,
+      "address": "456 Main St",
+      "city": "Metropolis",
+      "state": "Metropolis State",
+      "pincode": "123456",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "last_donation_date": null,
+      "next_eligible_donation_date": "2026-07-04T14:30:17.999628",
+      "medical_conditions": "None",
+      "availability_status": "available",
+      "total_donations": 0
+    },
+    {
+      "_id": "491184210395ca7e820bcbff",
+      "user_id": "319b11410b2e65f7b8a3f22a",
+      "blood_group": "A+",
+      "dob": "1995-05-15",
+      "gender": "male",
+      "weight": 72.5,
+      "address": "456 Main St",
+      "city": "Metropolis",
+      "state": "Metropolis State",
+      "pincode": "123456",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "last_donation_date": null,
+      "next_eligible_donation_date": "2026-07-04T14:32:50.527822",
+      "medical_conditions": "None",
+      "availability_status": "available",
+      "total_donations": 0
+    },
+    {
+      "_id": "cf5c1ac07b1efd735dd35569",
+      "user_id": "ca8c220f9165d1bdcadc3370",
+      "blood_group": "A+",
+      "dob": "1995-05-15",
+      "gender": "male",
+      "weight": 72.5,
+      "address": "456 Main St",
+      "city": "Metropolis",
+      "state": "Metropolis State",
+      "pincode": "123456",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "last_donation_date": null,
+      "next_eligible_donation_date": "2026-07-04T16:29:49.322966",
+      "medical_conditions": "None",
+      "availability_status": "available",
+      "total_donations": 0
+    }
+  ],
+  "hospitals": [
+    {
+      "_id": "64b80ccc60bad9b0e63881de",
+      "user_id": "6fa9ad3a291832102b070051",
+      "hospital_name": "City General Hospital",
+      "address": "123 Healthcare Blvd, Medical District",
+      "city": "Metropolis",
+      "state": "StateX",
+      "pincode": "123456",
+      "contact_number": "9876543210"
+    }
+  ],
+  "blood_banks": [
+    {
+      "_id": "13952f240835db28aa48eb5c",
+      "user_id": "dad32fefe5d01c22ead31d0c",
+      "bank_name": "Central Blood Bank",
+      "address": "789 Red Cross Ave",
+      "city": "Metropolis",
+      "state": "StateX",
+      "pincode": "123456",
+      "contact_number": "5556667777"
+    }
+  ],
+  "blood_inventory": [
+    {
+      "_id": "962f7e851ef68b97eaed1c86",
+      "blood_group": "A+",
+      "available_units": 15,
+      "reserved_units": 0,
+      "expiry_date": "2027-07-04T11:45:30.974982",
+      "last_updated": "2026-07-04T11:45:30.974982"
+    },
+    {
+      "_id": "f4f0a6ff6e754a17a89aaecf",
+      "blood_group": "A-",
+      "available_units": 5,
+      "reserved_units": 0,
+      "expiry_date": "2027-07-04T11:45:30.974982",
+      "last_updated": "2026-07-04T11:45:30.974982"
+    },
+    {
+      "_id": "9381e0f0b8c741673354c468",
+      "blood_group": "B+",
+      "available_units": 15,
+      "reserved_units": 0,
+      "expiry_date": "2027-07-04T11:45:30.974982",
+      "last_updated": "2026-07-04T11:45:30.974982"
+    },
+    {
+      "_id": "8af2b1b73534bea91b522778",
+      "blood_group": "B-",
+      "available_units": 5,
+      "reserved_units": 0,
+      "expiry_date": "2027-07-04T11:45:30.974982",
+      "last_updated": "2026-07-04T11:45:30.974982"
+    },
+    {
+      "_id": "fa1e41b1d64c24124dca489c",
+      "blood_group": "AB+",
+      "available_units": 15,
+      "reserved_units": 0,
+      "expiry_date": "2027-07-04T11:45:30.974982",
+      "last_updated": "2026-07-04T11:45:30.974982"
+    },
+    {
+      "_id": "f531afa79a7fba35ad83044f",
+      "blood_group": "AB-",
+      "available_units": 5,
+      "reserved_units": 0,
+      "expiry_date": "2027-07-04T11:45:30.974982",
+      "last_updated": "2026-07-04T11:45:30.974982"
+    },
+    {
+      "_id": "4b0f952d933fa5354cfac4d4",
+      "blood_group": "O+",
+      "available_units": 15,
+      "reserved_units": 0,
+      "expiry_date": "2027-07-04T11:45:30.974982",
+      "last_updated": "2026-07-04T11:45:30.974982"
+    },
+    {
+      "_id": "46f7014d4eb492913357927b",
+      "blood_group": "O-",
+      "available_units": 5,
+      "reserved_units": 0,
+      "expiry_date": "2027-07-04T11:45:30.974982",
+      "last_updated": "2026-07-04T11:45:30.974982"
+    }
+  ],
+  "blood_requests": [],
+  "donations": [],
+  "notifications": [
+    {
+      "_id": "1e709255485852741da72b9d",
+      "user_id": "f5303603940e99a8f7b797b9",
+      "title": "Welcome to BloodLink!",
+      "message": "Hello Test Donor Hero, your registration as a Donor was successful.",
+      "read_status": false,
+      "created_at": "2026-07-04T11:46:24.172625"
+    },
+    {
+      "_id": "f5d38238ead241cb8b79a976",
+      "user_id": "9b53a7123d56e9da64e63d03",
+      "title": "Welcome to BloodLink!",
+      "message": "Hello Test Donor Hero, your registration as a Donor was successful.",
+      "read_status": false,
+      "created_at": "2026-07-04T11:46:52.046952"
+    },
+    {
+      "_id": "650b6392ccad8dcd1ceab9f7",
+      "user_id": "9a8ce1c0149c437b6b5f186b",
+      "title": "Welcome to BloodLink!",
+      "message": "Hello Test Donor Hero, your registration as a Donor was successful.",
+      "read_status": false,
+      "created_at": "2026-07-04T11:47:11.711608"
+    },
+    {
+      "_id": "29578a4991ed29e34a10ee95",
+      "user_id": "6097afe4ab7cf144f18b0dcf",
+      "title": "Welcome to BloodLink!",
+      "message": "Hello Test Donor Hero, your registration as a Donor was successful.",
+      "read_status": false,
+      "created_at": "2026-07-04T11:47:34.025528"
+    },
+    {
+      "_id": "079af10bbb69e70af06bb53c",
+      "user_id": "923c7a21eeac4ffb53ec8c5d",
+      "title": "Welcome to BloodLink!",
+      "message": "Hello Test Donor Hero, your registration as a Donor was successful.",
+      "read_status": false,
+      "created_at": "2026-07-04T14:30:17.771373"
+    },
+    {
+      "_id": "914790401005892ac9f38a5e",
+      "user_id": "319b11410b2e65f7b8a3f22a",
+      "title": "Welcome to BloodLink!",
+      "message": "Hello Test Donor Hero, your registration as a Donor was successful.",
+      "read_status": false,
+      "created_at": "2026-07-04T14:32:50.291690"
+    },
+    {
+      "_id": "7e36a8c8bf9f5a043414ff44",
+      "user_id": "ca8c220f9165d1bdcadc3370",
+      "title": "Welcome to BloodLink!",
+      "message": "Hello Test Donor Hero, your registration as a Donor was successful.",
+      "read_status": false,
+      "created_at": "2026-07-04T16:29:49.059586"
+    }
+  ],
+  "ai_predictions": []
+}

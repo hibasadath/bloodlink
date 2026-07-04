@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodLink - Blood Donation Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Google Fonts for premium feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Loading Spinner Overlay -->
+    <div id="loader" class="loader-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon">🩸</span>
+                <span>BloodLink</span>
+            </a>
+            <nav>
+                <ul id="nav-menu">
+                    <!-- Dynamic links populated by JS -->
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#contact-about">FAQ & Contact</a></li>
+                    <li><a href="#login" class="btn btn-secondary">Log In</a></li>
+                    <li><a href="#register" class="btn btn-primary">Become a Donor</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- PAGE 1: HOME PAGE -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Donate Blood,<br><span>Save Lives.</span></h1>
+                    <p>Connecting blood donors, patients, hospitals, and blood banks quickly and efficiently. Your
+                        simple contribution can save up to 3 lives. Check eligibility and register today.</p>
+                    <div class="hero-cta">
+                        <a href="#register" class="btn btn-primary">Become a Donor</a>
+                        <a href="#login" class="btn btn-secondary">Request Blood</a>
+                    </div>
+                </div>
+                <div class="hero-illustration">
+                    <div class="blood-drop-art">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                        </svg>
+                        <span>BloodLink</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics cards -->
+            <div class="stats-grid" id="home-stats">
+                <div class="stat-card">
+                    <div class="stat-num" id="stat-donors">1,240</div>
+                    <div class="stat-label">Active Donors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="stat-requests">85</div>
+                    <div class="stat-label">Blood Requests Met</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="stat-units">412</div>
+                    <div class="stat-label">Units Available</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="stat-lives">3,720</div>
+                    <div class="stat-label">Lives Saved</div>
+                </div>
+            </div>
+
+            <!-- Importance Section -->
+            <div class="info-section">
+                <div class="section-head">
+                    <h2>Why Donate Blood?</h2>
+                    <p>Blood cannot be manufactured. It can only come as a gift from generous individuals like you.</p>
+                </div>
+                <div class="importance-grid">
+                    <div class="info-card">
+                        <div class="info-icon">♥</div>
+                        <h3>Save Lives</h3>
+                        <p>Your blood is broken down into red cells, platelets, and plasma, helping up to three separate
+                            patients undergoing surgery, cancer treatments, or trauma recovery.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">⚡</div>
+                        <h3>Health Evaluation</h3>
+                        <p>Every donor receives a mini-physical, checking blood pressure, pulse, temperature, and iron
+                            levels, keeping you informed about your general health metrics.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📅</div>
+                        <h3>Quick & Easy</h3>
+                        <p>The entire donation process takes about an hour, while the actual blood draw takes only 8-10
+                            minutes. A quick stop that creates a lifetime of difference.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="testimonials-section">
+                <div class="section-head">
+                    <h2>Donors Testimonials</h2>
+                    <p>Hear from ordinary people doing extraordinary things in our community.</p>
+                </div>
+                <div class="test-grid">
+                    <div class="test-card">
+                        <p class="quote">"Knowing that my blood donation helped save a child's life during surgery is an
+                            indescribable feeling. The process was smooth and the staff was extremely friendly."</p>
+                        <div class="author">Sarah Jenkins, regular donor</div>
+                    </div>
+                    <div class="test-card">
+                        <p class="quote">"I logged an emergency request on BloodLink when my father was scheduled for
+                            surgery. Within two hours, three compatible donors responded and saved the day!"</p>
+                        <div class="author">David Miller, patient relative</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: LOGIN & REGISTRATION -->
+        <section id="login" class="page">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h2>Access BloodLink</h2>
+                    <p>Enter details to access your specific portal</p>
+                </div>
+                <div class="auth-body">
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" class="form-input" required
+                                placeholder="name@domain.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="login-password" class="form-input" required
+                                    placeholder="••••••••">
+                                <button type="button" class="password-toggle-btn"
+                                    onclick="togglePasswordVisibility('login-password')">👁</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Log
+                            In</button>
+                        <div class="auth-footer">
+                            Don't have an account? <a href="#register">Register Here</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="page">
+            <div class="auth-container" style="max-width:550px;">
+                <div class="auth-header">
+                    <h2>Join BloodLink</h2>
+                    <p>Register as a Donor, Hospital Representative, or Blood Bank</p>
+                </div>
+                <div class="auth-body">
+                    <form id="register-form">
+                        <div class="form-tabs">
+                            <button type="button" class="form-tab-btn active" id="tab-donor"
+                                onclick="setRegisterRole('donor')">Donor</button>
+                            <button type="button" class="form-tab-btn" id="tab-hospital"
+                                onclick="setRegisterRole('hospital')">Hospital</button>
+                            <button type="button" class="form-tab-btn" id="tab-blood_bank"
+                                onclick="setRegisterRole('blood_bank')">Blood Bank</button>
+                        </div>
+
+                        <!-- Fixed field for role identifier -->
+                        <input type="hidden" id="register-role" value="donor">
+
+                        <div class="form-group">
+                            <label for="register-name">Full Name / Representative Name</label>
+                            <input type="text" id="register-name" class="form-input" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email Address</label>
+                            <input type="email" id="register-email" class="form-input" required
+                                placeholder="john@gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-phone">Phone Number</label>
+                            <input type="tel" id="register-phone" class="form-input" required placeholder="9998887776">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="register-password" class="form-input" required
+                                    placeholder="Password (min 6 chars)">
+                                <button type="button" class="password-toggle-btn"
+                                    onclick="togglePasswordVisibility('register-password')">👁</button>
+                            </div>
+                        </div>
+
+                        <!-- Role specific optional fields -->
+                        <div id="role-extra-fields">
+                            <!-- Donor specific coords or address by default -->
+                            <div class="form-group">
+                                <label for="register-address">Street Address</label>
+                                <input type="text" id="register-address" class="form-input"
+                                    placeholder="456 Green Street">
+                            </div>
+                            <div class="form-group" style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                                <div>
+                                    <label for="register-city">City</label>
+                                    <input type="text" id="register-city" class="form-input" placeholder="Metropolis">
+                                </div>
+                                <div>
+                                    <label for="register-pincode">Pincode</label>
+                                    <input type="text" id="register-pincode" class="form-input" placeholder="123456">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary"
+                            style="width:100%; justify-content:center; margin-top:12px;">Create Account</button>
+                        <div class="auth-footer">
+                            Already have an account? <a href="#login">Log In Here</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: DONOR DASHBOARD -->
+        <section id="donor-dashboard" class="page">
+            <div class="dashboard-grid">
+                <aside class="dash-sidebar">
+                    <div class="sidebar-profile">
+                        <div class="avatar-circle" id="donor-avatar">D</div>
+                        <h3 id="donor-sidebar-name">John Doe</h3>
+                        <p id="donor-sidebar-role"
+                            style="color:var(--text-secondary); font-size:0.85rem; font-weight:600;">Blood Donor</p>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li><a href="#donor-dashboard" class="sidebar-link active">Dashboard</a></li>
+                        <li><a href="#ai-features" class="sidebar-link">AI Forecasting & Chat</a></li>
+                        <li><a href="#contact-about" class="sidebar-link">FAQs</a></li>
+                        <li><a href="#" class="sidebar-link" onclick="logout(event)">Logout</a></li>
+                    </ul>
+                </aside>
+                <div class="dash-content">
+                    <div class="welcome-banner">
+                        <div>
+                            <h2 id="donor-welcome-title">Welcome John!</h2>
+                            <p>You are an active hero. Let's see your eligibility today.</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="openEditDonorModal()">Edit Profile</button>
+                    </div>
+
+                    <!-- Eligibility status indicators -->
+                    <div class="meta-cards-row">
+                        <div class="meta-card">
+                            <div class="meta-label">Blood Group</div>
+                            <div class="meta-val" id="donor-meta-blood">O+</div>
+                        </div>
+                        <div class="meta-card">
+                            <div class="meta-label">Last Donation</div>
+                            <div class="meta-val" id="donor-meta-last">None</div>
+                        </div>
+                        <div class="meta-card">
+                            <div class="meta-label">Save Status</div>
+                            <div class="meta-val" id="donor-meta-eligible">
+                                <span class="badge badge-success">Eligible Now</span>
+                            </div>
+                        </div>
+                        <div class="meta-card">
+                            <div class="meta-label">Next Eligibility</div>
+                            <div class="meta-val" id="donor-meta-next" style="font-size:1.15rem; padding-top:6px;">Ready
+                                to Save Lives</div>
+                        </div>
+                    </div>
+
+                    <!-- Donation button / Reminders -->
+                    <div class="meta-cards-row" style="grid-template-columns: 2fr 1fr;">
+                        <div class="table-container" style="padding: 24px;">
+                            <h3 style="margin-bottom:16px;">Donation History</h3>
+                            <table id="donor-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Facility</th>
+                                        <th>Quantity</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4" style="text-align:center; color:var(--text-secondary);">No
+                                            donation history logged. Make your first donation today!</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="meta-card"
+                            style="display:flex; flex-direction:column; justify-content:space-between; text-align:center;">
+                            <div>
+                                <h3 style="margin-bottom:8px;">Ready to Log?</h3>
+                                <p style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:16px;">If you
+                                    completed a blood donation at a registered bank, log it here to updates your
+                                    cooldown.</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="openLogDonationModal()"
+                                style="justify-content:center;">Log Blood Donation</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: REQUEST BLOOD PAGE (HOSPITAL VIEW) -->
+        <section id="request-blood" class="page">
+            <div class="dashboard-grid">
+                <aside class="dash-sidebar">
+                    <div class="sidebar-profile">
+                        <div class="avatar-circle" id="hospital-avatar">H</div>
+                        <h3 id="hospital-sidebar-name">Metropolis Clinic</h3>
+                        <p style="color:var(--text-secondary); font-size:0.85rem; font-weight:600;">Hospital Branch</p>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li><a href="#request-blood" class="sidebar-link active">Manage Requests</a></li>
+                        <li><a href="#ai-features" class="sidebar-link">AI Donor Match</a></li>
+                        <li><a href="#" class="sidebar-link" onclick="logout(event)">Logout</a></li>
+                    </ul>
+                </aside>
+                <div class="dash-content">
+                    <div class="welcome-banner">
+                        <div>
+                            <h2>Hospital Command Center</h2>
+                            <p>Post blood requests and search geo-referenced donors.</p>
+                        </div>
+                        <button class="btn btn-primary red-emergency-btn" onclick="openRequestModal()">New
+                            Request</button>
+                    </div>
+
+                    <!-- Requests logs -->
+                    <div class="table-container">
+                        <div class="table-header-row">
+                            <h3>Active Blood Requests</h3>
+                        </div>
+                        <table id="hospital-requests-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Blood Group</th>
+                                    <th>Units</th>
+                                    <th>Urgency</th>
+                                    <th>Status</th>
+                                    <th>Match Details</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="7" style="text-align:center; color:var(--text-secondary);">No blood
+                                        requests submitted.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: BLOOD BANK DASHBOARD -->
+        <section id="blood-bank" class="page">
+            <div class="dashboard-grid">
+                <aside class="dash-sidebar">
+                    <div class="sidebar-profile">
+                        <div class="avatar-circle">B</div>
+                        <h3 id="bank-sidebar-name">Central Blood Bank</h3>
+                        <p style="color:var(--text-secondary); font-size:0.85rem; font-weight:600;">Inventory Node</p>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li><a href="#blood-bank" class="sidebar-link active">Blood Stock</a></li>
+                        <li><a href="#" class="sidebar-link" onclick="logout(event)">Logout</a></li>
+                    </ul>
+                </aside>
+                <div class="dash-content">
+                    <div class="welcome-banner">
+                        <div>
+                            <h2>Inventory Control Room</h2>
+                            <p>Update, monitor, and clean outdated blood supplies.</p>
+                        </div>
+                        <div style="display:flex; gap:12px;">
+                            <button class="btn btn-danger" onclick="cleanExpiredUnits()">Clear Expired Units</button>
+                            <button class="btn btn-primary" onclick="openUpdateInvModal()">Update Stock</button>
+                        </div>
+                    </div>
+
+                    <!-- Inventory listings -->
+                    <div class="inventory-grid" id="blood-inventory-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 6: ADMIN DASHBOARD -->
+        <section id="admin-dashboard" class="page">
+            <div class="dashboard-grid">
+                <aside class="dash-sidebar">
+                    <div class="sidebar-profile">
+                        <div class="avatar-circle">A</div>
+                        <h3 id="admin-sidebar-name">Central Admin</h3>
+                        <p style="color:var(--text-secondary); font-size:0.85rem; font-weight:600;">Super Administrator
+                        </p>
+                    </div>
+                    <ul class="sidebar-menu" id="admin-sidebar-menu">
+                        <li><a href="#" class="sidebar-link active"
+                                onclick="switchAdminTab(event, 'dashboard')">Dashboard</a></li>
+                        <li><a href="#" class="sidebar-link" onclick="switchAdminTab(event, 'users')">Registered
+                                Users</a></li>
+                        <li><a href="#" class="sidebar-link" onclick="switchAdminTab(event, 'donors')">Donors</a></li>
+                        <li><a href="#" class="sidebar-link" onclick="switchAdminTab(event, 'hospitals')">Hospitals</a>
+                        </li>
+                        <li><a href="#" class="sidebar-link" onclick="switchAdminTab(event, 'banks')">Blood Banks</a>
+                        </li>
+                        <li><a href="#" class="sidebar-link" onclick="switchAdminTab(event, 'requests')">Blood
+                                Requests</a></li>
+                        <li><a href="#" class="sidebar-link" onclick="switchAdminTab(event, 'inventory')">Blood
+                                Inventory</a></li>
+                        <li><a href="#" class="sidebar-link" onclick="switchAdminTab(event, 'messages')">Contact
+                                Messages</a></li>
+                        <li><a href="#" class="sidebar-link" onclick="switchAdminTab(event, 'ai')">AI Analytics</a></li>
+                        <li><a href="#" class="sidebar-link" onclick="switchAdminTab(event, 'reports')">Reports</a></li>
+                        <li><a href="#" class="sidebar-link" onclick="switchAdminTab(event, 'settings')">Settings</a>
+                        </li>
+                        <li><a href="#" class="sidebar-link" onclick="logout(event)">Logout</a></li>
+                    </ul>
+                </aside>
+                <div class="dash-content">
+
+                    <!-- TAB 1: DASHBOARD OVERVIEW -->
+                    <div id="admin-tab-dashboard" class="admin-panel-content">
+                        <!-- Stats cards -> 10 metrics -->
+                        <div class="meta-cards-row" id="admin-stats-row"
+                            style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <div class="meta-cards-row" style="grid-template-columns: 1fr 1fr; margin-top:20px;">
+                            <div class="table-container" style="padding:20px;">
+                                <h3>Recent Activity Log</h3>
+                                <div id="admin-activity-log"
+                                    style="display:flex; flex-direction:column; gap:12px; margin-top:12px;">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <h3>Blood Stock Inventory Levels</h3>
+                                <div class="chart-canvas-wrapper">
+                                    <canvas id="adminStockChart" style="width:100%; height:220px;"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: REGISTERED USERS -->
+                    <div id="admin-tab-users" class="admin-panel-content" style="display:none;">
+                        <div class="table-container">
+                            <div class="table-header-row">
+                                <h3>All Registered Accounts</h3>
+                                <div style="display:flex; gap:12px;">
+                                    <select id="user-role-filter" class="form-input" style="width:130px; padding:6px;"
+                                        onchange="loadAdminUsers()">
+                                        <option value="">All Roles</option>
+                                        <option value="donor">Donors</option>
+                                        <option value="hospital">Hospitals</option>
+                                        <option value="blood_bank">Blood Banks</option>
+                                    </select>
+                                    <select id="user-status-filter" class="form-input" style="width:130px; padding:6px;"
+                                        onchange="loadAdminUsers()">
+                                        <option value="">All Statuses</option>
+                                        <option value="active">Active</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="suspended">Suspended</option>
+                                    </select>
+                                    <input type="text" id="admin-users-search" placeholder="Search accounts..."
+                                        class="form-input" style="width:200px; padding: 6px 12px;"
+                                        oninput="loadAdminUsers()">
+                                </div>
+                            </div>
+                            <table id="admin-users-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email / Phone</th>
+                                        <th>Role</th>
+                                        <th>Date Joined</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                            <div style="padding: 12px 24px; display:flex; justify-content:flex-end; gap:8px;"
+                                id="admin-users-pagination"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: DONORS -->
+                    <div id="admin-tab-donors" class="admin-panel-content" style="display:none;">
+                        <div class="table-container">
+                            <div class="table-header-row">
+                                <h3>Blood Donors Registry</h3>
+                                <div style="display:flex; gap:8px; flex-wrap: wrap;">
+                                    <select id="donor-blood-filter" class="form-input" style="width:100px; padding:6px;"
+                                        onchange="loadAdminDonors()">
+                                        <option value="">All BG</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                    </select>
+                                    <input type="text" id="donor-city-filter" placeholder="Filter by City"
+                                        class="form-input" style="width:130px; padding:6px;"
+                                        oninput="loadAdminDonors()">
+                                    <select id="donor-status-filter" class="form-input"
+                                        style="width:120px; padding:6px;" onchange="loadAdminDonors()">
+                                        <option value="">All Status</option>
+                                        <option value="active">Active</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="suspended">Suspended</option>
+                                    </select>
+                                    <input type="text" id="donor-search-input" placeholder="Search by name..."
+                                        class="form-input" style="width:150px; padding:6px;"
+                                        oninput="loadAdminDonors()">
+                                </div>
+                            </div>
+                            <table id="admin-donors-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Blood Group</th>
+                                        <th>City</th>
+                                        <th>Availability</th>
+                                        <th>Status</th>
+                                        <th>Donations</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: HOSPITALS -->
+                    <div id="admin-tab-hospitals" class="admin-panel-content" style="display:none;">
+                        <div class="table-container">
+                            <div class="table-header-row">
+                                <h3>Registered Hospitals</h3>
+                                <div style="display:flex; gap:8px;">
+                                    <input type="text" id="hospital-search-input"
+                                        placeholder="Search hospital name/city..." class="form-input"
+                                        style="width:200px; padding:6px;" oninput="loadAdminHospitals()">
+                                </div>
+                            </div>
+                            <table id="admin-hospitals-table">
+                                <thead>
+                                    <tr>
+                                        <th>Hospital Name</th>
+                                        <th>Representative Name</th>
+                                        <th>City</th>
+                                        <th>Contact Number</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: BLOOD BANKS -->
+                    <div id="admin-tab-banks" class="admin-panel-content" style="display:none;">
+                        <div class="table-container">
+                            <div class="table-header-row">
+                                <h3>Blood Stock Repositories</h3>
+                                <div style="display:flex; gap:8px;">
+                                    <input type="text" id="bank-search-input" placeholder="Search blood bank..."
+                                        class="form-input" style="width:200px; padding:6px;" oninput="loadAdminBanks()">
+                                </div>
+                            </div>
+                            <table id="admin-banks-table">
+                                <thead>
+                                    <tr>
+                                        <th>Bank Name</th>
+                                        <th>Address</th>
+                                        <th>City</th>
+                                        <th>Contact Number</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 6: BLOOD REQUESTS -->
+                    <div id="admin-tab-requests" class="admin-panel-content" style="display:none;">
+                        <div class="table-container">
+                            <div class="table-header-row">
+                                <h3>Blood Request History / Active</h3>
+                                <div style="display:flex; gap:8px;">
+                                    <select id="request-status-filter" class="form-input"
+                                        style="width:145px; padding:6px;" onchange="loadAdminRequests()">
+                                        <option value="">All Statuses</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="accepted">Accepted / Assigned</option>
+                                        <option value="completed">Completed</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <table id="admin-requests-table">
+                                <thead>
+                                    <tr>
+                                        <th>Patient Name</th>
+                                        <th>Hospital Name</th>
+                                        <th>Blood Group</th>
+                                        <th>Units</th>
+                                        <th>Status</th>
+                                        <th>Date Requested</th>
+                                        <th>Assigned Donor</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 7: BLOOD INVENTORY -->
+                    <div id="admin-tab-inventory" class="admin-panel-content" style="display:none;">
+                        <div class="welcome-banner">
+                            <div>
+                                <h3>Admin Stock Room</h3>
+                                <p>Manage available units, expire old batches, and view critical indicators.</p>
+                            </div>
+                            <div style="display:flex; gap:12px;">
+                                <button class="btn btn-danger" onclick="cleanExpiredUnits()">Clear Expired
+                                    Units</button>
+                                <button class="btn btn-primary" onclick="openUpdateInvModal()">Update Stock</button>
+                            </div>
+                        </div>
+
+                        <div id="admin-low-stock-alert-container">
+                            <!-- Low stock alerts will mount here -->
+                        </div>
+
+                        <div class="inventory-grid" id="admin-inventory-grid" style="margin-top:16px;">
+                            <!-- Dynamically loaded card grid -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 8: CONTACT MESSAGES -->
+                    <div id="admin-tab-messages" class="admin-panel-content" style="display:none;">
+                        <div class="table-container">
+                            <div class="table-header-row">
+                                <h3>Contact Message Queries</h3>
+                            </div>
+                            <table id="admin-messages-table">
+                                <thead>
+                                    <tr>
+                                        <th>Sender Name</th>
+                                        <th>Email Address</th>
+                                        <th>Message Snippet</th>
+                                        <th>Date Received</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 9: AI ANALYTICS -->
+                    <div id="admin-tab-ai" class="admin-panel-content" style="display:none;">
+                        <div class="welcome-banner">
+                            <div>
+                                <h3>AI Diagnostics room</h3>
+                                <p>Predict demand, forecast trends, check warning stats, and suggest proximity matches.
+                                </p>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-top:16px;">
+                            <div class="chart-container">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <h4>AI 6-Month Blood Demand Forecast</h4>
+                                    <select id="admin-ai-bg-select" class="form-input" style="width:100px; padding:4px;"
+                                        onchange="loadAdminAiForecast()">
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                    </select>
+                                </div>
+                                <div class="chart-canvas-wrapper" style="margin-top:12px;">
+                                    <canvas id="adminAiForecastChart" style="width:100%; height:200px;"></canvas>
+                                </div>
+                            </div>
+                            <div class="table-container" style="padding:20px;">
+                                <h4>Demand & Forecast Statistics</h4>
+                                <div id="admin-ai-stats-body"
+                                    style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+                                    <!-- dynamic content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 10: REPORTS -->
+                    <div id="admin-tab-reports" class="admin-panel-content" style="display:none;">
+                        <div class="table-container" style="padding:24px;">
+                            <h3>Query & Export Reports</h3>
+                            <p style="color:var(--text-secondary); margin-bottom:20px;">Generate reports on hospital
+                                requests, donors count, or active blood banks and export to standard readable formats.
+                            </p>
+
+                            <div style="display:flex; flex-direction:column; gap:16px; max-width:400px;">
+                                <div class="form-group">
+                                    <label>Report Target</label>
+                                    <select id="report-target-select" class="form-input">
+                                        <option value="donors">Donors Database</option>
+                                        <option value="requests">Hospital Demands / Requests</option>
+                                        <option value="inventory">Blood Bank Inventory Status</option>
+                                    </select>
+                                </div>
+                                <div style="display:flex; gap:12px; margin-top:8px;">
+                                    <button class="btn btn-outline" onclick="exportData('donors')"
+                                        style="justify-content:center; flex:1;">Export CSV</button>
+                                    <button class="btn btn-primary" onclick="simulateExport('Excel')"
+                                        style="justify-content:center; flex:1;">Export Excel</button>
+                                    <button class="btn btn-danger" onclick="simulateExport('PDF')"
+                                        style="justify-content:center; flex:1;">Export PDF</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 11: SETTINGS -->
+                    <div id="admin-tab-settings" class="admin-panel-content" style="display:none;">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                            <!-- Update Profile & password -->
+                            <div class="table-container" style="padding:20px;">
+                                <h4>Admin Profile Settings</h4>
+                                <form id="admin-settings-profile-form" onsubmit="handleAdminProfileSubmit(event)"
+                                    style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <input type="text" id="admin-settings-name" class="form-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email Address</label>
+                                        <input type="email" id="admin-settings-email" class="form-input" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Save Profile info</button>
+                                </form>
+
+                                <h4 style="margin-top:24px;">Change Authentication Password</h4>
+                                <form id="admin-settings-password-form" onsubmit="handleAdminPasswordSubmit(event)"
+                                    style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+                                    <div class="form-group">
+                                        <label>Current Password</label>
+                                        <input type="password" id="admin-settings-oldpw" class="form-input" required
+                                            placeholder="••••••••">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>New Password</label>
+                                        <input type="password" id="admin-settings-newpw" class="form-input" required
+                                            placeholder="••••••••">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Change Password</button>
+                                </form>
+                            </div>
+
+                            <!-- Alerting triggers -->
+                            <div class="table-container" style="padding:20px;">
+                                <h4>Configurations Thresholds</h4>
+                                <form id="admin-settings-threshold-form" onsubmit="handleAdminThresholdSubmit(event)"
+                                    style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+                                    <div class="form-group">
+                                        <label>Low Stock Warning Threshold (Units)</label>
+                                        <input type="number" id="admin-settings-threshold-units" class="form-input"
+                                            required min="1" max="100">
+                                    </div>
+                                    <div class="form-group">
+                                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                                            <label>Enable Low Stock Alarm Notifications</label>
+                                            <input type="checkbox" id="admin-settings-low-email"
+                                                style="width:20px; height:20px;">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                                            <label>Enable New Registrations Notifications</label>
+                                            <input type="checkbox" id="admin-settings-new-user"
+                                                style="width:20px; height:20px;">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Apply Settings</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 7: AI FEATURES PAGE -->
+        <section id="ai-features" class="page">
+            <div class="section-head" style="text-align:center;">
+                <h2>AI Analytics & Assistant</h2>
+                <p>Blood demand predictions, proximity recommendations, and smart medical support chat.</p>
+            </div>
+
+            <div class="ai-dashboard-row">
+                <div style="display:flex; flex-direction:column; gap:24px;">
+
+                    <!-- Shortage warnings alerts -->
+                    <div id="ai-shortage-alert-box">
+                        <!-- Loaded dynamically -->
+                    </div>
+
+                    <!-- Chart prediction -->
+                    <div class="chart-container">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <h3>Blood Demand Forecast (6-Month Projection)</h3>
+                            <select id="ai-blood-group-select" class="form-input" style="width:120px;"
+                                onchange="loadAiPredictions()">
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                        <div style="display:flex; gap:16px; font-size:0.8rem; margin-top:8px;">
+                            <span style="display:flex; align-items:center; gap:4px;"><span
+                                    style="display:inline-block; width:12px; height:12px; background:#475569;"></span>
+                                Historical Demand</span>
+                            <span style="display:flex; align-items:center; gap:4px;"><span
+                                    style="display:inline-block; width:12px; height:12px; border:2px dashed #e53935;"></span>
+                                AI Forecasted Trend</span>
+                        </div>
+                        <div class="chart-canvas-wrapper">
+                            <canvas id="aiDemandChart" style="width:100%; height:200px;"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations proximity -->
+                    <div class="table-container" style="padding:24px;">
+                        <h3 style="margin-bottom:12px;">Nearest Donor Proximity Recommendation (GIS)</h3>
+                        <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:16px;">AI scans current
+                            coordinates of active available donors and returns the matches sorted by distance.</p>
+                        <div class="map-mockup" id="ai-map">
+                            <div class="map-background"></div>
+                        </div>
+                        <table id="ai-recommendations-table">
+                            <thead>
+                                <tr>
+                                    <th>Donor Name</th>
+                                    <th>Blood Group</th>
+                                    <th>Distance</th>
+                                    <th>City</th>
+                                    <th>Primary Contact</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="5" style="text-align:center; color:var(--text-secondary);">Select a
+                                        blood group above to view recommendations.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Chatbot box -->
+                <div class="chat-box">
+                    <div class="chat-banner">
+                        <span>🤖</span>
+                        <div>
+                            <div>BloodLink Assistant</div>
+                            <div style="font-size:0.75rem; font-weight:400; color:#ffd8d8;">Online • Ready to help</div>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatbot-messages">
+                        <div class="chat-msg bot">
+                            Hello! I am your BloodLink Assistant. Ask me anything about blood donation (eligibility
+                            criteria, donation intervals, health benefits, compatibility, or post-donation care)!
+                        </div>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" id="chatbot-input" class="chat-input"
+                            placeholder="Ask a question about blood donation...">
+                        <button id="chatbot-send-btn" class="btn btn-primary" style="padding: 10px 16px;">Send</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 8: CONTACT & ABOUT PAGE -->
+        <section id="contact-about" class="page">
+            <div class="section-head" style="text-align:center;">
+                <h2>FAQ & Reach Us</h2>
+                <p>Learn about our project mission, read quick FAQs, or contact our support coordinators.</p>
+            </div>
+
+            <div class="dashboard-grid" style="grid-template-columns: 1.5fr 1fr;">
+                <div style="display:flex; flex-direction:column; gap:24px;">
+                    <div class="table-container" style="padding: 24px;">
+                        <h2 style="margin-bottom:16px;">Our Mission</h2>
+                        <p style="color:var(--text-secondary); margin-bottom:12px;">BloodLink's vision is simple yet
+                            life-changing: to bridge the gap between availability and demand. In critical situations,
+                            seconds count. By providing a clean digital matching registry that combines GIS coordinate
+                            calculations, forecasting, and notifications, we empower healthcare nodes to connect faster
+                            and smarter.</p>
+                        <p style="color:var(--text-secondary);">This web application serves as a central hub where
+                            admins oversee user status, hospitals place demands, donors register availability, and AI
+                            assists in preventing vital inventory shortages.</p>
+                    </div>
+
+                    <!-- FAQ Accordions -->
+                    <div class="table-container" style="padding: 24px;">
+                        <h2 style="margin-bottom:16px;">Frequently Asked Questions</h2>
+
+                        <div style="margin-bottom:16px;">
+                            <h4 style="color:var(--primary-color);">How often can I donate blood?</h4>
+                            <p style="font-size:0.95rem; color:var(--text-secondary);">Whole blood donors must wait at
+                                least 56 days (8 weeks) between donations. This ensures your body has sufficient time to
+                                recover its iron reserves.</p>
+                        </div>
+
+                        <div style="margin-bottom:16px;">
+                            <h4 style="color:var(--primary-color);">Who is eligible to donate?</h4>
+                            <p style="font-size:0.95rem; color:var(--text-secondary);">Generally, anyone in good
+                                physical health, aged 18-65, weighing 50kg or more, and who has not completed invasive
+                                operations, piercings, or tattoos in the last 3-6 months.</p>
+                        </div>
+
+                        <div>
+                            <h4 style="color:var(--primary-color);">What is the universal blood type?</h4>
+                            <p style="font-size:0.95rem; color:var(--text-secondary);">O Negative (O-) is considered the
+                                universal whole blood donor type because its red cells can be safely given to patients
+                                of any blood group.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:24px;">
+                    <!-- Helpline card -->
+                    <div class="meta-card"
+                        style="background:#fee2e2; border-color:#fca5a5; text-align:center; padding: 32px 24px;">
+                        <span style="font-size:2.5rem;">☎</span>
+                        <h3 style="color:#b91c1c; margin: 12px 0 8px;">Emergency Helpline</h3>
+                        <p style="color:#7f1d1d; font-weight:600; font-size:1.5rem;">+1-800-BLOOD-LN</p>
+                        <p style="color:#991b1b; font-size:0.875rem; margin-top:8px;">Running 24/7/365 for urgent blood
+                            network allocations.</p>
+                    </div>
+
+                    <!-- Contact coordinates forms -->
+                    <div class="table-container" style="padding: 24px;">
+                        <h3 style="margin-bottom:16px;">Send Message</h3>
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" class="form-input" required placeholder="name">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" class="form-input" required placeholder="email@address.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Message</label>
+                                <textarea class="form-input" style="height:100px; resize:none;" required
+                                    placeholder="Comment..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary"
+                                style="width:100%; justify-content:center;">Submit Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Interactive Overlay Dialog Modals -->
+
+    <!-- Modal 1: Edit Profile (Donor) -->
+    <div id="modal-edit-profile" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Donor Profile</h3>
+                <button class="btn btn-outline" style="padding:4px 8px;"
+                    onclick="closeModal('modal-edit-profile')">✕</button>
+            </div>
+            <form id="edit-profile-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="edit-blood">Blood Group</label>
+                        <select id="edit-blood" class="form-input" required>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div>
+                            <label for="edit-dob">Date of Birth</label>
+                            <input type="date" id="edit-dob" class="form-input" required>
+                        </div>
+                        <div>
+                            <label for="edit-gender">Gender</label>
+                            <select id="edit-gender" class="form-input" required>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div>
+                            <label for="edit-weight">Weight (kg)</label>
+                            <input type="number" id="edit-weight" class="form-input" required step="0.1" min="30">
+                        </div>
+                        <div>
+                            <label for="edit-avail">Availability Status</label>
+                            <select id="edit-avail" class="form-input" required>
+                                <option value="available">Available</option>
+                                <option value="unavailable">Unavailable</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-last-don">Last Donation Date (if any)</label>
+                        <input type="date" id="edit-last-don" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-conds">Key Medical History / Conditions</label>
+                        <input type="text" id="edit-conds" class="form-input" placeholder="Hypertension, None, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-address">Street Address</label>
+                        <input type="text" id="edit-address" class="form-input" required>
+                    </div>
+                    <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div>
+                            <label for="edit-city">City</label>
+                            <input type="text" id="edit-city" class="form-input" required>
+                        </div>
+                        <div>
+                            <label for="edit-pincode">Pincode</label>
+                            <input type="text" id="edit-pincode" class="form-input" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline"
+                        onclick="closeModal('modal-edit-profile')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Log Whole Blood Donation -->
+    <div id="modal-log-donation" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Log Donation Event</h3>
+                <button class="btn btn-outline" style="padding:4px 8px;"
+                    onclick="closeModal('modal-log-donation')">✕</button>
+            </div>
+            <form id="log-donation-form">
+                <div class="modal-body">
+                    <p style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:16px;">Record a completed
+                        donation to help facilities track supply lines and update your next eligibility date calendar.
+                    </p>
+                    <div class="form-group">
+                        <label for="log-facility">Select Registered Blood Bank</label>
+                        <select id="log-facility" class="form-input" required>
+                            <!-- Dynamically loaded list of blood banks -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="log-qty">Quantity Donated (Whole Blood Units)</label>
+                        <input type="number" id="log-qty" class="form-input" required min="1" max="3" value="1">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline"
+                        onclick="closeModal('modal-log-donation')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Log Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Request Creator modal -->
+    <div id="modal-request" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Emergency Blood Request</h3>
+                <button class="btn btn-outline" style="padding:4px 8px;"
+                    onclick="closeModal('modal-request')">✕</button>
+            </div>
+            <form id="request-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="req-patient">Patient Name</label>
+                        <input type="text" id="req-patient" class="form-input" required placeholder="E.g. David Smith">
+                    </div>
+                    <div class="form-group" style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                        <div>
+                            <label for="req-blood">Blood Group Needed</label>
+                            <select id="req-blood" class="form-input" required>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="req-units">Required Units</label>
+                            <input type="number" id="req-units" class="form-input" required min="1" max="15" value="2">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="req-urgency">Urgency Level</label>
+                        <select id="req-urgency" class="form-input" required>
+                            <option value="normal">Normal</option>
+                            <option value="urgent">Urgent</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="req-hosp-name">Hospital Facility Name</label>
+                        <input type="text" id="req-hosp-name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="req-hosp-addr">Hospital Full Address</label>
+                        <input type="text" id="req-hosp-addr" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="req-hosp-contact">Contact Phone Number</label>
+                        <input type="tel" id="req-hosp-contact" class="form-input" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('modal-request')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Post Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 4: Update Inventory (Blood Bank) -->
+    <div id="modal-update-inventory" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adjust Blood Stock</h3>
+                <button class="btn btn-outline" style="padding:4px 8px;"
+                    onclick="closeModal('modal-update-inventory')">✕</button>
+            </div>
+            <form id="update-inventory-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="inv-group-select">Blood Group</label>
+                        <select id="inv-group-select" class="form-input" required>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div>
+                            <label for="inv-amount">Amount (Units)</label>
+                            <input type="number" id="inv-amount" class="form-input" required min="1" value="2">
+                        </div>
+                        <div>
+                            <label for="inv-action">Adjustment Type</label>
+                            <select id="inv-action" class="form-input" required>
+                                <option value="add">Add Stock</option>
+                                <option value="remove">Remove Stock</option>
+                                <option value="set">Set Absolute</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="inv-expiry">Batch Expiry Date</label>
+                        <input type="date" id="inv-expiry" class="form-input">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline"
+                        onclick="closeModal('modal-update-inventory')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Apply Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 5: Search nearby donors list Modal -->
+    <div id="modal-match-details" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Compatible Available Donors</h3>
+                <button class="btn btn-outline" style="padding:4px 8px;"
+                    onclick="closeModal('modal-match-details')">✕</button>
+            </div>
+            <div class="modal-body">
+                <table id="match-donors-table">
+                    <thead>
+                        <tr>
+                            <th>Donor Name</th>
+                            <th>Group</th>
+                            <th>Distance</th>
+                            <th>City</th>
+                            <th>Contact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('modal-match-details')">Back to Requests</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User profiles detail Modal for Admin -->
+    <div id="modal-admin-user" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Account Details & Action</h3>
+                <button class="btn btn-outline" style="padding:4px 8px;"
+                    onclick="closeModal('modal-admin-user')">✕</button>
+            </div>
+            <div class="modal-body" id="admin-user-details-body">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="modal-footer">
+                <span id="admin-user-action-btns"></span>
+                <button class="btn btn-outline" onclick="closeModal('modal-admin-user')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Links -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 style="display:flex; align-items:center; gap:8px;"><span>🩸</span> BloodLink</h4>
+                <p>Aiming to coordinate life savers, treatment centers, and inventory banks in real time. Built with
+                    pride to support global healthcare efforts.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Rapid Routing Panels</h4>
+                <ul>
+                    <li><a href="#home">Main Hub</a></li>
+                    <li><a href="#login">Member Signin</a></li>
+                    <li><a href="#register">Donor Portal</a></li>
+                    <li><a href="#contact-about">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Office Contacts</h4>
+                <p>100 Healthcare Lane, Metropolis Medical District</p>
+                <p>Support helpline: support@bloodlink.org</p>
+                <p>Phone lines: +1-800-BLOOD-LN</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 BloodLink System Corp. All rights reserved. Developed to ensure rapid clinical blood
+            connections.
+        </div>
+    </footer>
+
+    <!-- App Router and Controller script references -->
+    <script src="js/api.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

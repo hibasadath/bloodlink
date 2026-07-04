@@ -1,0 +1,21 @@
+{
+    "cleanUrls": true,
+    "rewrites": [
+        {
+            "source": "/css/:path*",
+            "destination": "/frontend/css/:path*"
+        },
+        {
+            "source": "/js/:path*",
+            "destination": "/frontend/js/:path*"
+        },
+        {
+            "source": "/assets/:path*",
+            "destination": "/frontend/assets/:path*"
+        },
+        {
+            "source": "/(.*)",
+            "destination": "/frontend/index.html"
+        }
+    ]
+}

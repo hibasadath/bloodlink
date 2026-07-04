@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: bloodlink-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DB_MODE
+        value: mongodb
+      - key: MONGODB_URL
+        sync: false
+      - key: DB_NAME
+        value: blood_donation_db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: ADMIN_EMAIL
+        value: admin@bloodlink.org
+      - key: ADMIN_PASSWORD
+        sync: false

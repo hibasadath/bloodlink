@@ -336,10 +336,11 @@ class DatabaseConnection:
                 self.mode = "real"
                 self._create_indexes()
                 
-                # Seed default admin user in real MongoDB if none exists
-                if self.db["users"].count_documents({"role": "admin"}) == 0:
-                    import bcrypt
-                    hashed = bcrypt.hashpw(config.ADMIN_PASSWORD.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+                # Seed or update admin user in real MongoDB to align with config credentials
+                admin_doc = self.db["users"].find_one({"role": "admin"})
+                import bcrypt
+                hashed = bcrypt.hashpw(config.ADMIN_PASSWORD.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+                if not admin_doc:
                     admin_doc = {
                         "full_name": "System Administrator",
                         "email": config.ADMIN_EMAIL,
@@ -352,6 +353,16 @@ class DatabaseConnection:
                     }
                     self.db["users"].insert_one(admin_doc)
                     print("Seeded default admin user to MongoDB.")
+                else:
+                    self.db["users"].update_one(
+                        {"_id": admin_doc["_id"]},
+                        {"$set": {
+                            "email": config.ADMIN_EMAIL,
+                            "password": hashed,
+                            "updated_at": datetime.utcnow().isoformat()
+                        }}
+                    )
+                    print("Synchronized admin credentials in MongoDB with config values.")
 
                 # Seed initial blood inventory check
                 if self.db["blood_inventory"].count_documents({}) == 0:

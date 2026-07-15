@@ -5,7 +5,7 @@
       "full_name": "System Administrator",
       "email": "admin@bloodlink.org",
       "phone_number": "1234567890",
-      "password": "$2b$12$a4F5j3rifivbiQfxYl1qfubKRw9SLZ2xvcClhI.WYnp2g7Nkk/1Lq",
+      "password": "$2b$12$Fq2smrE0B89TY2OopO/a6ex2vg3VJMUXnITLq.DL9cbIBIYD75pvS",
       "role": "admin",
       "account_status": "active",
       "created_at": "2026-07-04T11:45:30.974982",
@@ -426,5 +426,14 @@
       "created_at": "2026-07-04T16:29:49.059586"
     }
   ],
-  "ai_predictions": []
+  "ai_predictions": [],
+  "admin_settings": [
+    {
+      "class": "global",
+      "emergency_threshold": 10,
+      "enable_low_stock_emails": true,
+      "enable_new_user_notifications": true,
+      "_id": "0a9dab0c70cd3b1e93f6a307"
+    }
+  ]
 }

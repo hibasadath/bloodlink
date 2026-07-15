@@ -1,6 +1,32 @@
 import math
+import os
 from datetime import datetime, timedelta
 from backend.database import db
+
+try:
+    import google.generativeai as genai
+except Exception:  # pragma: no cover - optional dependency fallback
+    genai = None
+
+
+def get_gemini_response(message: str) -> str | None:
+    """Use Google Gemini when an API key is present."""
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key or genai is None:
+        return None
+
+    try:
+        genai.configure(api_key=api_key)
+        model = genai.GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
+        response = model.generate_content(
+            "You are BloodLink AI assistant. Keep answers concise, practical, and focused on blood donation guidance. User asks: " + message
+        )
+        text = getattr(response, "text", None)
+        if text:
+            return text.strip()
+    except Exception:
+        return None
+    return None
 
 def calculate_haversine_distance(lat1, lon1, lat2, lon2):
     """
@@ -206,8 +232,12 @@ def get_chatbot_response(message: str) -> str:
     Responds with keyword category scoring, dynamic database emergency lookups,
     and automatic blood group compatibility checks.
     """
+    gemini_reply = get_gemini_response(message)
+    if gemini_reply:
+        return gemini_reply
+
     msg = message.lower().strip()
-    
+
     # 1. LIVE EMERGENCY REQUESTS CHECK
     if any(k in msg for k in ["emergency", "urgent", "active request", "pending request", "need help", "critical case"]):
         try:
@@ -224,8 +254,7 @@ def get_chatbot_response(message: str) -> str:
                     f"Yes! There are currently **{pending_count} pending emergency request(s)** in the system:<br>{details_text}<br>"
                     "If you are eligible, please navigate to your dashboard and look for active matches to help save a life!"
                 )
-            else:
-                return "Good news! There are currently no active pending emergency requests in the system. The network is stable."
+            return "Good news! There are currently no active pending emergency requests in the system. The network is stable."
         except Exception:
             return "There are currently no active pending emergency requests in the system. The network is stable."
 

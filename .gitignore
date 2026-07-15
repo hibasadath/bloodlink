@@ -1,5 +1,25 @@
-# Environment secrets
+# Dependency directories
+node_modules/
+frontend/node_modules/
+
+# Python Virtual Environments
+venv/
+.venv/
+env/
+.env/
+
+# Environment files and credentials
 .env
+.env.*
+*.env
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
+secrets.json
+credentials.json
+*.pem
+*.key
 
 # Python caching
 __pycache__/
@@ -8,12 +28,32 @@ __pycache__/
 *.pyd
 .pytest_cache/
 
-# Local testing and debug logs
+# Build and Cache outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Deployments and Server logs
+.vercel/
+vercel_error.txt
 verify_ai.log
 verify_ai.json
 test_traceback.py
+verify_server.log
+dev_server*.log
 
-# IDE files
-.vscode/
-.idea/
-.gemini/
+# TypeScript and Vite cache/buildinfo
+*.tsbuildinfo
+vite.config.js.timestamp*
+vite.config.ts.timestamp*
+
+

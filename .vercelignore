@@ -1,0 +1,17 @@
+# Exclude Python backend files from Vercel static deployment
+backend/
+main.py
+requirements.txt
+Procfile
+render.yaml
+runtime.txt
+db_mock.json
+.dependency_locks/
+.venv/
+*.log
+verify_*.py
+.git/
+.gitignore
+.env
+.env.example
+vercel_error.txt
